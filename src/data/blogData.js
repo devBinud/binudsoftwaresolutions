@@ -1,15 +1,302 @@
 import binudAvatar from '../assets/team/binud.png';
 import userDefault from '../assets/user-default.png';
+import chatbotVsAgentImg from '../assets/blog/chatbot-vs-agent.svg';
+import agentLoopImg from '../assets/blog/agent-loop.svg';
+
+// Unsplash photo at a given width (and height, to crop to that shape)
+const unsplash = (photo, w = 1200, h) =>
+  `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=80`;
 
 /*
  * Blog posts. `content` is a list of blocks rendered in order:
  *   { type: 'paragraph', text }
  *   { type: 'heading', text }          – section heading (also listed in "On this page")
- *   { type: 'list', items: [text] }
+ *   { type: 'subheading', text }       – smaller h3 heading (not listed in "On this page")
+ *   { type: 'list', items: [text | { title, text }], ordered? }  – object item = bold lead-in; ordered = numbered
  *   { type: 'quote', text }            – highlighted key takeaway
+ *   { type: 'image', src, alt, caption } – full-width picture inside the article
  * `readTime` is worked out from the word count at the bottom of this file.
  */
 const posts = [
+  {
+    id: 'ai-agents-shift-from-chatbots-to-autonomous-systems',
+    title: 'AI Agents Are Changing Everything: The Shift from Chatbots to Autonomous Systems',
+    category: 'AI & Automation',
+    date: 'December 02, 2026',
+    excerpt: 'Chatbots answer questions. AI agents get work done. Here is what changed, how agents actually work, where they already pay off, and how to adopt them safely in your business.',
+    image: unsplash('1677442136019-21780ecad995', 800),
+    author: {
+      name: 'Binud Panging',
+      role: 'Lead Software Engineer',
+      avatar: binudAvatar
+    },
+    tags: ['AI Agents', 'Agentic AI', 'Chatbots', 'Automation', 'LLM', 'Business Workflows'],
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Think about the last time you used a customer support chatbot. You typed your problem, it replied with a help article, and then you still had to log in, find the order, fill in the form and wait for an email. The chatbot talked. You did the work.'
+      },
+      {
+        type: 'paragraph',
+        text: 'Now picture a different experience. You write, "My order arrived damaged, I would like a replacement." A few seconds later the system has found your order, checked the delivery photo, confirmed the item is in stock, booked the replacement and sent you a tracking link. It did not just answer you. It finished the job.'
+      },
+      {
+        type: 'paragraph',
+        text: 'That is the difference between a chatbot and an AI agent, and it is the biggest shift in business software since the move to the cloud. In this article we explain, in plain words, what AI agents are, how they work, where they already deliver real value, what can go wrong, and how to start using them without putting your business at risk.'
+      },
+      {
+        type: 'image',
+        src: unsplash('1531746790731-6c087fecd65a', 1200, 675),
+        alt: 'A white robotic hand reaching forward, palm open',
+        caption: 'AI is moving from giving answers to taking actions: reaching into your tools and finishing tasks for you.'
+      },
+      {
+        type: 'heading',
+        text: 'From Chatbots to Agents: What Actually Changed'
+      },
+      {
+        type: 'paragraph',
+        text: 'The first generation of chatbots followed scripts. If you typed something the designers had not planned for, you got "Sorry, I did not understand that." Large language models fixed the conversation part: modern assistants understand messy, natural questions and write fluent, helpful replies. But they were still mostly limited to words on a screen.'
+      },
+      {
+        type: 'paragraph',
+        text: 'Three things changed that turned these assistants into agents. First, models became much better at reasoning through a problem step by step instead of guessing an answer in one go. Second, they learned to use tools reliably: calling an API, searching a database, filling a form or running code. Third, open standards such as the Model Context Protocol (MCP) made it far easier to connect a model to the software a business already uses, from CRMs and calendars to spreadsheets and ticketing systems.'
+      },
+      {
+        type: 'image',
+        src: chatbotVsAgentImg,
+        alt: 'Diagram comparing a chatbot and an AI agent. Chatbot: you ask a question, it writes a reply, you do the work. AI agent: you set a goal, it plans and uses tools, the job is done and you approve.',
+        caption: 'A chatbot hands the work back to you. An agent takes a goal and carries it through to the end.'
+      },
+      {
+        type: 'quote',
+        text: 'A chatbot is measured by how good its answers are. An agent is measured by how much work it gets done, correctly.'
+      },
+      {
+        type: 'heading',
+        text: 'What Is an AI Agent, in Plain Words?'
+      },
+      {
+        type: 'paragraph',
+        text: 'An AI agent is software that is given a goal, decides on the steps needed to reach it, carries out those steps using real tools, and checks its own progress along the way. You tell it what you want, not exactly how to do it. Every useful agent is built from the same four parts:'
+      },
+      {
+        type: 'list',
+        items: [
+          { title: 'A brain (the model).', text: 'A large language model that understands the request, reasons about it and decides what to do next.' },
+          { title: 'Hands (the tools).', text: 'Connections to your systems, such as order databases, email, calendars, payment providers or internal APIs, that let the agent actually do things.' },
+          { title: 'A memory (the context).', text: 'The information it needs to do the job well: customer history, company policies, product details and what has happened so far in the task.' },
+          { title: 'Rules (the guardrails).', text: 'Clear limits on what it may and may not do, and when it must stop and ask a person for approval.' }
+        ]
+      },
+      {
+        type: 'heading',
+        text: 'How an Agent Works: The Loop'
+      },
+      {
+        type: 'paragraph',
+        text: 'Under the hood, almost every agent runs the same simple cycle. It understands the goal, makes a plan, takes an action, checks the result, and repeats until the job is done or it needs help. The power comes from that last step: because the agent checks its own work, it can notice a problem and try a different approach, just as a person would.'
+      },
+      {
+        type: 'image',
+        src: agentLoopImg,
+        alt: 'Diagram of the AI agent loop: 1 Understand the goal and context, 2 Plan the steps, 3 Act using your tools, 4 Check the result, then repeat until done. A person approves risky actions before the Act step.',
+        caption: 'The agent loop: understand, plan, act, check, and repeat. Risky actions wait for a person to approve them.'
+      },
+      {
+        type: 'paragraph',
+        text: 'Let us walk through the damaged-order example. The agent understands that the customer wants a replacement. It plans the steps: find the order, verify the damage, check stock, create the replacement, notify the customer. It acts by calling the order system. It checks the result and sees the item is out of stock in that colour, so it loops back, offers the customer two available alternatives and waits for their choice. If the order value is above a set limit, it pauses and asks a staff member to approve before shipping anything.'
+      },
+      {
+        type: 'heading',
+        text: 'A Day with an AI Agent'
+      },
+      {
+        type: 'paragraph',
+        text: 'Agents are easiest to understand through an ordinary working day. Imagine Priya, who runs a small online store selling handmade home decor. Before agents, her mornings went on answering the same delivery questions, copying orders into a spreadsheet and chasing unpaid invoices.'
+      },
+      {
+        type: 'image',
+        src: unsplash('1460925895917-afdab827c52f', 1200, 675),
+        alt: 'A laptop on a desk showing a business analytics dashboard with charts',
+        caption: 'Instead of starting the day with chores, the owner starts with a short summary of what the agent already handled.'
+      },
+      {
+        type: 'paragraph',
+        text: 'Now she opens her laptop to a short summary. Overnight, the agent answered 23 "where is my order?" messages with live tracking links, flagged two damaged-item complaints for her review with photos attached, sent polite reminders on three overdue invoices, and prepared a list of products that are running low. Priya spends ten minutes approving the flagged items and the rest of her morning designing new products. The agent did not replace her. It gave her back the hours she was losing to repetitive work.'
+      },
+      {
+        type: 'heading',
+        text: 'Where Agents Already Deliver Real Value'
+      },
+      {
+        type: 'paragraph',
+        text: 'Agents work best on tasks that are frequent, follow a recognisable pattern, and involve moving information between several systems. These are the areas where we see the clearest results today:'
+      },
+      {
+        type: 'list',
+        items: [
+          { title: 'Customer support:', text: 'resolving common requests end to end (refunds, rescheduling, order changes, password resets) instead of just pointing people to help pages.' },
+          { title: 'Sales and lead follow-up:', text: 'researching new leads, writing personalised first emails, booking meetings and keeping the CRM up to date.' },
+          { title: 'Back-office operations:', text: 'reading invoices and purchase orders, matching them against records, and preparing entries for a person to approve.' },
+          { title: 'Software development:', text: 'coding agents that read a codebase, fix bugs, write tests and open pull requests for engineers to review.' },
+          { title: 'Reporting and research:', text: 'pulling data from several sources, spotting what changed, and writing a clear weekly summary.' },
+          { title: 'IT and internal help desks:', text: 'handling access requests, account setup and routine troubleshooting for staff.' }
+        ]
+      },
+      {
+        type: 'image',
+        src: unsplash('1522071820081-009f0129c71c', 1200, 675),
+        alt: 'A team of people working together on laptops around a wooden table',
+        caption: 'The best results come when agents take the repetitive work and teams focus on decisions, customers and creative problems.'
+      },
+      {
+        type: 'heading',
+        text: 'Chatbot or Agent: Which Do You Need?'
+      },
+      {
+        type: 'paragraph',
+        text: 'Not every problem needs an agent. A well-built chatbot or a simple automation is often cheaper, faster and easier to maintain. Use this quick guide:'
+      },
+      {
+        type: 'list',
+        items: [
+          { title: 'Choose a chatbot', text: 'when people mainly need information: FAQs, product questions, policy lookups or guidance through a website.' },
+          { title: 'Choose a fixed automation', text: 'when the steps are always the same and never need judgement, such as "when a form is submitted, add a row to the sheet and send a confirmation".' },
+          { title: 'Choose an agent', text: 'when the task needs judgement, varies from case to case, and involves taking actions across more than one system.' }
+        ]
+      },
+      {
+        type: 'heading',
+        text: 'The Risks Nobody Should Ignore'
+      },
+      {
+        type: 'paragraph',
+        text: 'Giving software the ability to act is powerful, and it deserves the same care you would give a new employee with access to your systems. These are the risks we plan for on every agent project:'
+      },
+      {
+        type: 'list',
+        items: [
+          { title: 'Confident mistakes:', text: 'models can misunderstand a request or invent a detail. When an agent acts on that mistake, the cost is higher than a wrong chat reply.' },
+          { title: 'Too much access:', text: 'an agent that can read and change everything can also break everything. Access should be limited to exactly what the task needs.' },
+          { title: 'Prompt injection:', text: 'hidden instructions inside an email, web page or document can try to trick an agent into doing something it should not. Content from outside must be treated as data, never as commands.' },
+          { title: 'Runaway costs:', text: 'an agent stuck in a loop can make hundreds of model and API calls. Budgets and step limits keep this in check.' },
+          { title: 'Unclear accountability:', text: 'if nobody can see what the agent did and why, nobody can fix it when something goes wrong.' }
+        ]
+      },
+      {
+        type: 'image',
+        src: unsplash('1573164713988-8665fc963095', 1200, 675),
+        alt: 'An engineer with a tablet walking along a row of servers in a data centre',
+        caption: 'Security and access control matter more than ever once software is allowed to act on your behalf.'
+      },
+      {
+        type: 'heading',
+        text: 'Keeping Humans in the Loop'
+      },
+      {
+        type: 'paragraph',
+        text: 'The safest and most successful agents are not fully autonomous on day one. They earn trust step by step, the same way a new team member does. On our projects we build these guardrails in from the start:'
+      },
+      {
+        type: 'list',
+        items: [
+          { title: 'Approval for high-impact actions:', text: 'payments, refunds above a limit, deleting data or emailing large groups always wait for a person to say yes.' },
+          { title: 'Least-privilege access:', text: 'each agent gets its own account with only the permissions its job requires, and read-only access wherever possible.' },
+          { title: 'Full activity logs:', text: 'every step, tool call and decision is recorded, so you can see exactly what happened and why.' },
+          { title: 'Clear hand-off to people:', text: 'when the agent is unsure, it says so and passes the case to a human with all the context attached.' },
+          { title: 'Ongoing testing:', text: 'a set of real example tasks is re-run after every change to catch new mistakes before customers see them.' }
+        ]
+      },
+      {
+        type: 'image',
+        src: unsplash('1531482615713-2afd69097998', 1200, 675),
+        alt: 'Two colleagues reviewing work together on a laptop screen in an office',
+        caption: 'People stay in charge: the agent prepares the work, and a person reviews and approves what matters.'
+      },
+      {
+        type: 'quote',
+        text: 'Start with an agent that suggests, then one that acts with approval, and only then one that acts on its own. Autonomy should be earned, not assumed.'
+      },
+      {
+        type: 'heading',
+        text: 'How to Get Started in 5 Steps'
+      },
+      {
+        type: 'paragraph',
+        text: 'You do not need a large AI budget or a research team to benefit from agents. Most successful projects start small and grow from proven results:'
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          { title: 'Pick one painful, repetitive task.', text: 'Choose something your team does many times a week, with a clear definition of "done", such as handling order-status questions or processing supplier invoices.' },
+          { title: 'Map the steps and systems.', text: 'Write down how a person does it today, which tools they open, and where they need to make a judgement call.' },
+          { title: 'Build a narrow first version.', text: 'Give the agent only the tools that one task needs, and keep a person approving its actions at first.' },
+          { title: 'Measure honestly.', text: 'Track time saved, accuracy, how often it needs help, and how customers or staff feel about the result.' },
+          { title: 'Expand what works.', text: 'Once the agent is reliable, reduce approvals for low-risk actions and apply the same approach to the next task.' }
+        ]
+      },
+      {
+        type: 'heading',
+        text: 'What This Means for Your Business'
+      },
+      {
+        type: 'paragraph',
+        text: 'For years, software has helped people do their work faster. AI agents are different: they can do parts of the work themselves. For small and growing businesses, that is a real opportunity. Tasks that once needed an extra hire can now be handled by a well-designed agent, freeing your team to focus on customers, quality and growth.'
+      },
+      {
+        type: 'image',
+        src: unsplash('1600880292203-757bb62b4baf', 1200, 675),
+        alt: 'Two business colleagues giving each other a high five at a desk with a laptop',
+        caption: 'The goal is not to replace people. It is to give teams more time for the work that actually moves the business forward.'
+      },
+      {
+        type: 'paragraph',
+        text: 'The businesses that benefit most will not be the ones that automate everything overnight. They will be the ones that start with a clear problem, build carefully with the right guardrails, and keep people in control of the decisions that matter.'
+      },
+      {
+        type: 'heading',
+        text: 'Frequently Asked Questions'
+      },
+      {
+        type: 'subheading',
+        text: 'Will AI agents replace my staff?'
+      },
+      {
+        type: 'paragraph',
+        text: 'In most businesses, agents take over repetitive tasks inside a job rather than the whole job. Your team still handles relationships, exceptions, creative work and final decisions, with far less time spent on copy-paste work.'
+      },
+      {
+        type: 'subheading',
+        text: 'Is it safe to connect an agent to my business data?'
+      },
+      {
+        type: 'paragraph',
+        text: 'It can be, when it is built properly. That means limited permissions, approval steps for sensitive actions, encrypted connections, full activity logs and choosing AI providers whose data policies fit your requirements.'
+      },
+      {
+        type: 'subheading',
+        text: 'How long does it take to build a first agent?'
+      },
+      {
+        type: 'paragraph',
+        text: 'A focused agent for a single, well-defined task can often be built and tested in a few weeks. The time depends mostly on how many systems it needs to connect to and how clean your existing data and processes are.'
+      },
+      {
+        type: 'subheading',
+        text: 'Do I need to replace my existing software?'
+      },
+      {
+        type: 'paragraph',
+        text: 'No. Agents work best on top of the tools you already use. They connect through APIs and integrations to your CRM, email, accounting software or custom systems, so your team keeps working the way it does today.'
+      },
+      {
+        type: 'paragraph',
+        text: 'If you have a repetitive process that is slowing your team down, it may be a good fit for an AI agent. Tell us about it, and we will help you work out whether an agent, a chatbot or a simple automation is the right tool for the job.'
+      }
+    ]
+  },
   {
     id: 'future-of-mobile-engineering',
     title: 'The Future of Mobile Engineering: Cross-Platform Performance',
@@ -476,6 +763,7 @@ const posts = [
 const readTimeOf = (post) => {
   const words = post.content
     .flatMap((block) => (block.items ? block.items : [block.text || '']))
+    .map((item) => (typeof item === 'string' ? item : `${item.title} ${item.text}`))
     .join(' ')
     .split(/\s+/)
     .filter(Boolean).length;

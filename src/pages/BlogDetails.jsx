@@ -1,5 +1,4 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import SEOHead from '../components/SEOHead';
 import { blogPostSeo, toIsoDate } from '../seo/routes';
 import Navbar from '../components/Navbar';
@@ -194,16 +193,63 @@ const BlogDetails = () => {
                     </h2>
                   );
                 }
-                if (block.type === 'list') {
+                if (block.type === 'subheading') {
                   return (
-                    <ul key={i} className="my-6 space-y-3">
+                    <h3 key={i} className="text-lg md:text-[19px] font-semibold text-ink leading-snug mt-8 mb-3">
+                      {block.text}
+                    </h3>
+                  );
+                }
+                if (block.type === 'list') {
+                  const List = block.ordered ? 'ol' : 'ul';
+                  return (
+                    <List key={i} className={`my-6 ${block.ordered ? 'space-y-4' : 'space-y-3'}`}>
                       {block.items.map((item, idx) => (
                         <li key={idx} className="flex gap-3 text-body text-[17px] leading-[1.75]">
-                          <span aria-hidden="true" className="mt-[11px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                          <span>{item}</span>
+                          {block.ordered ? (
+                            <span aria-hidden="true" className="mt-0.5 w-7 h-7 rounded-full bg-primary-light text-primary text-sm font-semibold flex items-center justify-center shrink-0">
+                              {idx + 1}
+                            </span>
+                          ) : (
+                            <span aria-hidden="true" className="mt-[11px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                          )}
+                          {typeof item === 'string' ? (
+                            <span>{item}</span>
+                          ) : (
+                            <span>
+                              <strong className="font-semibold text-ink">{item.title}</strong>{' '}
+                              {item.text}
+                            </span>
+                          )}
                         </li>
                       ))}
-                    </ul>
+                    </List>
+                  );
+                }
+                if (block.type === 'image') {
+                  return (
+                    <figure key={i} className="my-10">
+                      <a
+                        href={block.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open full-size image: ${block.alt}`}
+                        className="block rounded-card overflow-hidden bg-sky border border-line"
+                      >
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={block.src}
+                          alt={block.alt}
+                          className="w-full h-auto"
+                        />
+                      </a>
+                      {block.caption && (
+                        <figcaption className="mt-3 text-[15px] text-muted leading-relaxed">
+                          {block.caption}
+                        </figcaption>
+                      )}
+                    </figure>
                   );
                 }
                 if (block.type === 'quote') {
