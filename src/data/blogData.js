@@ -18,7 +18,8 @@ const unsplash = (photo, w = 1200, h) =>
  *   { type: 'list', items: [text | { title, text }], ordered? }  – object item = bold lead-in; ordered = numbered
  *   { type: 'quote', text }            – highlighted key takeaway
  *   { type: 'image', src, alt, caption } – full-width picture inside the article
- * `readTime` is worked out from the word count at the bottom of this file.
+ *                                          (add plain: true to show it without the card behind it)
+ * `readTime` is worked out from the word count at the bottom of this file, unless the post sets its own.
  */
 const posts = [
   {
@@ -26,7 +27,8 @@ const posts = [
     title: 'AI Agents Are Changing Everything: The Shift from Chatbots to Autonomous Systems',
     category: 'AI & Automation',
     date: 'December 02, 2026',
-    excerpt: 'Chatbots answer questions. AI agents get work done. Here is what changed, how agents actually work, where they already pay off, and how to adopt them safely in your business.',
+    readTime: '5 min read',
+    excerpt: 'A chatbot tells you how to do something, but an AI agent does it for you. Learn how agents work and how your business can start using them safely.',
     image: unsplash('1677442136019-21780ecad995', 800),
     shareImage: '/share/ai-agents-shift-from-chatbots-to-autonomous-systems.jpg',
     author: {
@@ -69,6 +71,7 @@ const posts = [
       {
         type: 'image',
         src: chatbotVsAgentImg,
+        plain: true,
         alt: 'Diagram comparing a chatbot and an AI agent. Chatbot: you ask a question, it writes a reply, you do the work. AI agent: you set a goal, it plans and uses tools, the job is done and you approve.',
         caption: 'A chatbot hands the work back to you. An agent takes a goal and carries it through to the end.'
       },
@@ -778,4 +781,4 @@ const readTimeOf = (post) => {
   return `${Math.max(1, Math.round(words / 200))} min read`;
 };
 
-export const blogPosts = posts.map((post) => ({ ...post, readTime: readTimeOf(post) }));
+export const blogPosts = posts.map((post) => ({ ...post, readTime: post.readTime || readTimeOf(post) }));

@@ -8,6 +8,7 @@ import { blogPosts } from '../data/blogData';
 import { HiOutlineCalendar, HiOutlineClock, HiOutlineShare } from 'react-icons/hi';
 import toast from 'react-hot-toast';
 import ArrowButton from '../components/ArrowButton';
+import cursorIcon from '../assets/blog/cursor.svg';
 
 // Heading text → anchor id, for the "On this page" links
 const slugify = (text) =>
@@ -117,11 +118,11 @@ const BlogDetails = () => {
       />
       <Navbar />
 
-      <PageBanner crumbs={[{ name: 'Blog', path: '/blog' }, { name: post.title }]} />
+      <PageBanner crumbs={[{ name: 'Blog', path: '/blog' }]} />
 
       {/* ── Article: full site width, content (left) + sticky sidebar (right) ── */}
       <article className="bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 pt-10 md:pt-12 pb-16 md:pb-20 text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 pt-5 md:pt-6 pb-16 md:pb-20 text-left">
 
           {/* Header */}
           <header className="max-w-5xl">
@@ -140,12 +141,12 @@ const BlogDetails = () => {
               </span>
             </div>
 
-            <h1 className="text-[28px] md:text-[34px] font-semibold text-ink leading-[1.2] tracking-tight max-w-4xl">
+            <h1 className="article-text text-[22px] sm:text-[28px] md:text-[34px] font-semibold text-ink leading-[1.3] md:leading-[1.2] tracking-tight max-w-4xl">
               {post.title}
             </h1>
 
             {post.excerpt && (
-              <p className="mt-4 text-[17px] md:text-lg text-body leading-relaxed max-w-4xl">
+              <p className="article-text mt-4 text-[17px] md:text-lg text-body leading-relaxed max-w-4xl">
                 {post.excerpt}
               </p>
             )}
@@ -164,6 +165,7 @@ const BlogDetails = () => {
 
             {/* Body */}
             <div className="lg:col-span-8 min-w-0">
+              <div className="article-text">
               {post.content.map((block, i) => {
                 if (block.type === 'paragraph') {
                   return (
@@ -225,7 +227,7 @@ const BlogDetails = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open full-size image: ${block.alt}`}
-                        className="block rounded-card overflow-hidden bg-sky border border-line"
+                        className={block.plain ? 'block' : 'block rounded-card overflow-hidden bg-sky border border-line'}
                       >
                         <img
                           loading="lazy"
@@ -252,6 +254,7 @@ const BlogDetails = () => {
                 }
                 return null;
               })}
+              </div>
 
               {/* Tags */}
               {post.tags?.length > 0 && (
@@ -271,12 +274,12 @@ const BlogDetails = () => {
                   decoding="async"
                   src={post.author.avatar}
                   alt=""
-                  className="w-16 h-16 rounded-full object-cover object-[center_35%] bg-cream shrink-0"
+                  className="w-[88px] h-[88px] rounded-full object-cover object-center bg-cream shrink-0"
                 />
                 <div>
-                  <p className="text-sm text-body">Written by</p>
-                  <p className="text-lg font-semibold text-ink leading-snug">{post.author.name}</p>
-                  <p className="text-sm text-primary-dark font-medium mt-0.5">{post.author.role}</p>
+                  <p className="text-xs text-body leading-snug">Written by</p>
+                  <p className="text-[15px] font-semibold text-ink leading-snug">{post.author.name}</p>
+                  <p className="text-xs text-primary-dark font-medium leading-snug mt-0.5">{post.author.role}</p>
                 </div>
               </div>
             </div>
@@ -285,15 +288,16 @@ const BlogDetails = () => {
             <aside className="lg:col-span-4">
               <div className="lg:sticky lg:top-28 space-y-6">
                 {sections.length > 0 && (
-                  <nav aria-label="On this page" className="border border-line rounded-card p-6">
+                  <nav aria-label="On this page">
                     <p className="text-base font-semibold text-ink mb-4">On this page</p>
                     <ol className="space-y-1">
                       {sections.map((sec) => (
                         <li key={sec.id}>
                           <a
                             href={`#${sec.id}`}
-                            className="block py-1.5 text-[15px] text-body leading-snug hover:text-accent transition-colors"
+                            className="flex items-start gap-2.5 py-1.5 text-[15px] text-body leading-snug hover:text-accent transition-colors"
                           >
+                            <img src={cursorIcon} alt="" className="w-3.5 h-3.5 mt-[3px] shrink-0" />
                             {sec.text}
                           </a>
                         </li>
@@ -302,16 +306,11 @@ const BlogDetails = () => {
                   </nav>
                 )}
 
-                <div className="border border-line rounded-card p-6">
+                <div>
                   <p className="text-base font-semibold text-ink mb-3">Share this article</p>
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-[var(--radius-btn)] border-2 border-line text-body text-[15px] font-medium hover:border-accent hover:text-accent transition-colors duration-300 cursor-pointer"
-                  >
-                    <HiOutlineShare size={17} aria-hidden="true" />
+                  <ArrowButton variant="solid" size="sm" icon={HiOutlineShare} onClick={handleShare}>
                     Share
-                  </button>
+                  </ArrowButton>
                 </div>
 
                 <div className="rounded-card bg-navy text-white p-6 sm:p-7">

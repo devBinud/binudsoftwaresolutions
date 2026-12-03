@@ -47,6 +47,8 @@
 
 html {
   background-color: #ffffff;
+  /* Keeps the scrollbar's space when the mobile menu locks scrolling, so the page does not jump sideways */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -63,6 +65,14 @@ p, li, .prose p, .text-desc, blockquote p, .font-body {
   font-weight: 400;
   font-size: 16px;
   line-height: 1.75;
+}
+
+/* Blog article text. Swaps the variable the p/li/heading rules here read, so all text inside follows.
+   font-size-adjust keeps the serif as large to the eye as Poppins at the same font size. */
+.article-text {
+  --font-sans: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-sans);
+  font-size-adjust: 0.53;
 }
 
 h1, h2, h3, h4, h5, h6 {

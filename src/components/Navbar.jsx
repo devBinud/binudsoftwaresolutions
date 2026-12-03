@@ -5,7 +5,7 @@ import { HiChevronDown, HiPhone, HiMail } from 'react-icons/hi';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
 import ArrowButton from './ArrowButton';
 
-const EASE = [0.76, 0, 0.24, 1];
+const EASE = [0.22, 1, 0.36, 1];
 
 /* Top bar contact details */
 const PHONE = { label: '+91 97063 93924', href: 'tel:+919706393924' };
@@ -16,16 +16,6 @@ const socialLinks = [
   { name: 'YouTube', href: 'https://youtube.com', icon: FaYoutube },
   { name: 'LinkedIn', href: 'https://linkedin.com', icon: FaLinkedinIn },
 ];
-
-/* Mobile menu: the list fades in item by item once the panel has started opening */
-const listVariants = {
-  open: { transition: { staggerChildren: 0.05, delayChildren: 0.18 } },
-  closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
-};
-const itemVariants = {
-  open: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } },
-  closed: { opacity: 0, y: 14, transition: { duration: 0.2 } },
-};
 
 /* Classic three-line hamburger that turns into an X.
    Each bar's resting position is a plain `top` value (3px / 9px / 15px in a 20px box),
@@ -319,7 +309,8 @@ const Navbar = () => {
       <div aria-hidden="true" className="h-16 md:h-20 lg:h-[124px]" />
       <span id="main-content" tabIndex={-1} className="sr-only">Main content</span>
 
-      {/* ═══ Mobile menu: full-screen panel under the header that wipes down from the top ═══ */}
+      {/* ═══ Mobile menu: full-screen panel under the header. The panel fades in while the list
+          settles down as one piece; only opacity and transform change, so it stays smooth on phones. ═══ */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.nav
@@ -327,19 +318,18 @@ const Navbar = () => {
             id="mobile-drawer"
             aria-label="Site menu"
             className="lg:hidden fixed inset-x-0 top-16 md:top-20 bottom-0 z-40 flex flex-col bg-white font-sans"
-            initial={reduce ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)' }}
-            animate={reduce ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0%)' }}
-            exit={reduce ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0.4, ease: EASE, delay: 0.1 } }}
-            transition={{ duration: 0.55, ease: EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
           >
             <motion.ul
               className="flex-1 overflow-y-auto px-5 pt-4 pb-4 flex flex-col gap-0.5"
-              variants={listVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
+              initial={reduce ? false : { transform: 'translateY(-10px)' }}
+              animate={{ transform: 'translateY(0px)' }}
+              transition={{ duration: 0.35, ease: EASE }}
             >
-              <motion.li variants={itemVariants}>
+              <li>
                 <Link
                   to="/"
                   onClick={closeDrawer}
@@ -349,7 +339,7 @@ const Navbar = () => {
                 >
                   Home
                 </Link>
-              </motion.li>
+              </li>
 
               {navLinks.map((link) => {
                 const active = isParentActive(link);
@@ -359,18 +349,18 @@ const Navbar = () => {
 
                 if (!link.children) {
                   return (
-                    <motion.li key={link.name} variants={itemVariants}>
+                    <li key={link.name}>
                       <Link to={link.path} onClick={closeDrawer} className={itemClass}>
                         {link.name}
                       </Link>
-                    </motion.li>
+                    </li>
                   );
                 }
 
                 const expanded = openSubmenu === link.name;
                 const subId = `mobile-sub-${link.name.toLowerCase()}`;
                 return (
-                  <motion.li key={link.name} variants={itemVariants}>
+                  <li key={link.name}>
                     <button
                       type="button"
                       onClick={() => setOpenSubmenu(expanded ? null : link.name)}
@@ -414,11 +404,11 @@ const Navbar = () => {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </motion.li>
+                  </li>
                 );
               })}
 
-              <motion.li variants={itemVariants}>
+              <li>
                 <Link
                   to="/contact"
                   onClick={closeDrawer}
@@ -428,19 +418,14 @@ const Navbar = () => {
                 >
                   Contact
                 </Link>
-              </motion.li>
+              </li>
             </motion.ul>
 
-            <motion.div
-              className="p-5 border-t border-line bg-sky"
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] } }}
-              exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            >
+            <div className="p-5 border-t border-line bg-sky">
               <ArrowButton to="/contact" variant="solid" className="w-full" onClick={closeDrawer}>
                 Get a Free Consultation
               </ArrowButton>
-            </motion.div>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

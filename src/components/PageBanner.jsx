@@ -8,7 +8,7 @@ import PageIllustration from './PageIllustration';
  *   2. a light-blue intro band with the page title, intro text and an illustration
  *
  * Props:
- *   crumbs       – required; array of { name, path? }. The last crumb is the current page.
+ *   crumbs       – required; array of { name, path? }. A crumb without a path is the current page.
  *   title        – page heading (rendered as the page's <h1>). Leave it out on detail pages
  *                  that already have their own <h1>; only the breadcrumb bar is shown then.
  *   description  – a string, or an array of strings (one paragraph each)
@@ -18,20 +18,20 @@ import PageIllustration from './PageIllustration';
  */
 export const Breadcrumbs = ({ crumbs, className = '' }) => (
   <nav aria-label="Breadcrumb" className={className}>
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 [&>li]:!text-[13px] text-body text-left">
-      <li>
+    <ol className="flex items-center gap-x-1 whitespace-nowrap [&>li]:!text-[13px] text-body text-left">
+      <li className="shrink-0">
         <Link to="/" className="hover:text-primary transition-colors">Home</Link>
       </li>
       {crumbs.map((crumb, i) => {
         const isLast = i === crumbs.length - 1;
         return (
           <Fragment key={crumb.name}>
-            <li aria-hidden="true" className="text-muted">/</li>
-            <li className={isLast ? 'min-w-0' : ''}>
-              {crumb.path && !isLast ? (
+            <li aria-hidden="true" className="shrink-0 text-muted">/</li>
+            <li className={isLast ? 'min-w-0' : 'shrink-0'}>
+              {crumb.path ? (
                 <Link to={crumb.path} className="hover:text-primary transition-colors">{crumb.name}</Link>
               ) : (
-                <span aria-current="page" className="block text-ink truncate max-w-[70vw] sm:max-w-md">
+                <span aria-current="page" className="block text-ink truncate sm:max-w-md">
                   {crumb.name}
                 </span>
               )}
@@ -50,7 +50,7 @@ const PageBanner = ({ title, crumbs, description, variant, image, children }) =>
   if (!title) {
     return (
       <div className="bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-4 md:pt-5">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 pt-4 md:pt-5">
           <Breadcrumbs crumbs={crumbs} />
         </div>
       </div>
