@@ -32,9 +32,9 @@ const portfolioJsonLd = {
   '@graph': [
     {
       '@type': 'CollectionPage',
-      '@id': 'https://binudsoftwaresolutions.in/case-studies#collection',
+      '@id': 'https://www.binudsoftwaresolutions.in/case-studies#collection',
       'name': 'Case Studies & Engineering Portfolio | Binud Software Solutions',
-      'url': 'https://binudsoftwaresolutions.in/case-studies',
+      'url': 'https://www.binudsoftwaresolutions.in/case-studies',
       'description': 'Explore live production case studies and applications engineered by Binud Software Solutions, featuring React Native, Laravel, Node.js, and cloud architectures.',
       'mainEntity': {
         '@type': 'ItemList',
@@ -42,7 +42,7 @@ const portfolioJsonLd = {
           {
             '@type': 'ListItem',
             'position': 1,
-            'url': 'https://binudsoftwaresolutions.in/case-studies/case-study/kangkan',
+            'url': 'https://www.binudsoftwaresolutions.in/case-studies/case-study/kangkan',
             'name': 'Kangkan: Scalable Mobile-First E-commerce Platform'
           }
         ]
@@ -55,13 +55,13 @@ const portfolioJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Case Studies',
-          'item': 'https://binudsoftwaresolutions.in/case-studies'
+          'item': 'https://www.binudsoftwaresolutions.in/case-studies'
         }
       ]
     }

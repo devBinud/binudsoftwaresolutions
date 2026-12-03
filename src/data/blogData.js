@@ -8,6 +8,9 @@ const unsplash = (photo, w = 1200, h) =>
   `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=80`;
 
 /*
+ * shareImage: cover shown when the link is shared (WhatsApp, LinkedIn …). Save it in public/share
+ * as a 1200×630 JPG under 300 KB.
+ *
  * Blog posts. `content` is a list of blocks rendered in order:
  *   { type: 'paragraph', text }
  *   { type: 'heading', text }          – section heading (also listed in "On this page")
@@ -25,9 +28,10 @@ const posts = [
     date: 'December 02, 2026',
     excerpt: 'Chatbots answer questions. AI agents get work done. Here is what changed, how agents actually work, where they already pay off, and how to adopt them safely in your business.',
     image: unsplash('1677442136019-21780ecad995', 800),
+    shareImage: '/share/ai-agents-shift-from-chatbots-to-autonomous-systems.jpg',
     author: {
       name: 'Binud Panging',
-      role: 'Lead Software Engineer',
+      role: 'Founder, Binud Software Solutions',
       avatar: binudAvatar
     },
     tags: ['AI Agents', 'Agentic AI', 'Chatbots', 'Automation', 'LLM', 'Business Workflows'],
@@ -304,9 +308,10 @@ const posts = [
     date: 'June 12, 2026',
     excerpt: 'Explore how React Native and Flutter are closing the performance gap with native Swift and Kotlin development in corporate applications.',
     image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
+    shareImage: '/share/future-of-mobile-engineering.jpg',
     author: {
       name: 'Binud Panging',
-      role: 'Lead Software Engineer',
+      role: 'Founder, Binud Software Solutions',
       avatar: binudAvatar
     },
     tags: ['React Native', 'Flutter', 'Mobile Development', 'Swift', 'Kotlin', 'Performance'],
@@ -421,6 +426,7 @@ const posts = [
     date: 'June 08, 2026',
     excerpt: 'Discover why pairing decoupled frontends with headless setups and Laravel backends provides optimal scalability and security.',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+    shareImage: '/share/why-headless-cms-and-laravel-dominate.jpg',
     author: {
       name: 'Niranjan Kalita',
       role: 'Backend Engineer',
@@ -539,6 +545,7 @@ const posts = [
     date: 'May 28, 2026',
     excerpt: 'A practical guide on how small and medium-sized businesses can integrate customized AI assistants to automate customer success and analytics.',
     image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
+    shareImage: '/share/ai-automation-smb-operations.jpg',
     author: {
       name: 'Devraj Sen',
       role: 'AI & Automation Lead',
@@ -644,6 +651,7 @@ const posts = [
     date: 'May 15, 2026',
     excerpt: 'Analyze the psychological design choices like visual hierarchy, color theory, and micro-interactions that turn visitors into loyal customers.',
     image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80',
+    shareImage: '/share/ui-ux-design-principles-for-trust.jpg',
     author: {
       name: 'Riya Dutta',
       role: 'UI/UX Designer',

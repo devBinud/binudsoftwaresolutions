@@ -10,7 +10,9 @@
  * Titles: ideally ≤ 60 characters. Descriptions: ideally 120–160 characters.
  */
 
-export const SITE_URL = 'https://binudsoftwaresolutions.in';
+/* Must be the address the live site serves directly. The non-www address redirects here, and
+   link previews (WhatsApp) can lose their image when og:image or og:url goes through a redirect. */
+export const SITE_URL = 'https://www.binudsoftwaresolutions.in';
 export const SITE_NAME = 'Binud Software Solutions';
 export const DEFAULT_OG_IMAGE = '/og-image.png';
 export const DEFAULT_OG_IMAGE_ALT = 'Binud Software Solutions – Custom Software, Mobile Apps & AI Development';
@@ -104,7 +106,7 @@ export const ROUTE_SEO = {
 export const blogPostSeo = (post) => ({
   title: `${post.title} | ${SITE_NAME}`,
   description: post.excerpt,
-  ogImage: post.image,
+  ogImage: post.shareImage || post.image,
   ogType: 'article',
 });
 

@@ -1,8 +1,8 @@
 # robots.txt for Binud Software Solutions
-# https://binudsoftwaresolutions.in
+# https://www.binudsoftwaresolutions.in
 
 User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://binudsoftwaresolutions.in/sitemap.xml
+Sitemap: https://www.binudsoftwaresolutions.in/sitemap.xml

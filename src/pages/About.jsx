@@ -12,20 +12,20 @@ const aboutJsonLd = {
   '@graph': [
     {
       '@type': 'AboutPage',
-      '@id': 'https://binudsoftwaresolutions.in/about#aboutpage',
-      'url': 'https://binudsoftwaresolutions.in/about',
+      '@id': 'https://www.binudsoftwaresolutions.in/about#aboutpage',
+      'url': 'https://www.binudsoftwaresolutions.in/about',
       'name': 'About Us | Binud Software Solutions',
       'description': 'Founded in 2021 by Binud Panging, Binud Software Solutions is a leading custom software, mobile app, and web development agency executing digital transformation for startups and enterprises.',
       'mainEntity': {
         '@type': 'Organization',
-        '@id': 'https://binudsoftwaresolutions.in/#organization',
+        '@id': 'https://www.binudsoftwaresolutions.in/#organization',
         'name': 'Binud Software Solutions',
         'foundingDate': '2021',
         'founder': {
           '@type': 'Person',
           'name': 'Binud Panging',
           'jobTitle': 'Founder & Lead Software Architect',
-          'image': 'https://binudsoftwaresolutions.in/logo.png'
+          'image': 'https://www.binudsoftwaresolutions.in/logo.png'
         }
       }
     },
@@ -85,13 +85,13 @@ const aboutJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'About Us',
-          'item': 'https://binudsoftwaresolutions.in/about'
+          'item': 'https://www.binudsoftwaresolutions.in/about'
         }
       ]
     }

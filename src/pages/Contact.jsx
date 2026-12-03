@@ -11,15 +11,15 @@ const contactJsonLd = {
   '@graph': [
     {
       '@type': 'ContactPage',
-      '@id': 'https://binudsoftwaresolutions.in/contact#contactpage',
-      'url': 'https://binudsoftwaresolutions.in/contact',
+      '@id': 'https://www.binudsoftwaresolutions.in/contact#contactpage',
+      'url': 'https://www.binudsoftwaresolutions.in/contact',
       'name': 'Contact Binud Software Solutions',
       'description': 'Schedule a direct 20-minute technical consultation with our software architects in Guwahati, Assam to discuss your project scope, timeline, and strategy.',
       'mainEntity': {
         '@type': 'ProfessionalService',
-        '@id': 'https://binudsoftwaresolutions.in/#organization',
+        '@id': 'https://www.binudsoftwaresolutions.in/#organization',
         'name': 'Binud Software Solutions',
-        'image': 'https://binudsoftwaresolutions.in/og-image.png',
+        'image': 'https://www.binudsoftwaresolutions.in/og-image.png',
         'telephone': '+91-97063-93924',
         'email': 'binudsoftwaresolutions@gmail.com',
         'address': {
@@ -54,13 +54,13 @@ const contactJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Contact Us',
-          'item': 'https://binudsoftwaresolutions.in/contact'
+          'item': 'https://www.binudsoftwaresolutions.in/contact'
         }
       ]
     }

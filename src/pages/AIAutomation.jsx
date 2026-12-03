@@ -16,13 +16,13 @@ const aiAutomationJsonLd = {
   '@graph': [
     {
       '@type': 'Service',
-      '@id': 'https://binudsoftwaresolutions.in/services/ai-automation#service',
+      '@id': 'https://www.binudsoftwaresolutions.in/services/ai-automation#service',
       'name': 'AI & Intelligent Workflow Automation Services',
       'serviceType': 'Artificial Intelligence & RPA',
       'provider': {
         '@type': 'Organization',
         'name': 'Binud Software Solutions',
-        'url': 'https://binudsoftwaresolutions.in/'
+        'url': 'https://www.binudsoftwaresolutions.in/'
       },
       'description': 'Design, construct, and integrate custom AI systems, smart GPT-4 chatbots, official WhatsApp automation pipelines, and software RPA robots to streamline business capacity.',
       'areaServed': 'Worldwide'
@@ -55,19 +55,19 @@ const aiAutomationJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Services',
-          'item': 'https://binudsoftwaresolutions.in/services'
+          'item': 'https://www.binudsoftwaresolutions.in/services'
         },
         {
           '@type': 'ListItem',
           'position': 3,
           'name': 'AI & Automation',
-          'item': 'https://binudsoftwaresolutions.in/services/ai-automation'
+          'item': 'https://www.binudsoftwaresolutions.in/services/ai-automation'
         }
       ]
     }

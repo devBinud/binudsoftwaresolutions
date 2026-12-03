@@ -393,9 +393,9 @@ const galleryJsonLd = {
   '@graph': [
     {
       '@type': 'ImageGallery',
-      '@id': 'https://binudsoftwaresolutions.in/gallery#gallery',
+      '@id': 'https://www.binudsoftwaresolutions.in/gallery#gallery',
       'name': 'Team Memories Gallery',
-      'url': 'https://binudsoftwaresolutions.in/gallery',
+      'url': 'https://www.binudsoftwaresolutions.in/gallery',
       'description': 'A visual journey through professional teamwork at Codepilot Technologies and the foundation of Binud Software Solutions.',
       'creator': {
         '@type': 'Organization',
@@ -409,13 +409,13 @@ const galleryJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Gallery',
-          'item': 'https://binudsoftwaresolutions.in/gallery'
+          'item': 'https://www.binudsoftwaresolutions.in/gallery'
         }
       ]
     }

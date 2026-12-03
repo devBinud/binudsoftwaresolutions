@@ -6,6 +6,7 @@ import { Toaster } from 'react-hot-toast';
 import Home from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
 import VisitTracker from './components/VisitTracker';
+import WhatsAppButton from './components/WhatsAppButton';
 
 const About = lazy(() => import('./pages/About'));
 const VisionMission = lazy(() => import('./pages/VisionMission'));
@@ -85,6 +86,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      <WhatsAppButton />
     </BrowserRouter>
   );
 }

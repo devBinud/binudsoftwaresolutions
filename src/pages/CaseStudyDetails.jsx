@@ -191,7 +191,7 @@ const CaseStudyDetails = () => {
     transition: { duration: 0.5, delay },
   });
 
-  const pageUrl = `https://binudsoftwaresolutions.in/case-studies/case-study/${id}`;
+  const pageUrl = `https://www.binudsoftwaresolutions.in/case-studies/case-study/${id}`;
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -199,16 +199,16 @@ const CaseStudyDetails = () => {
         '@type': 'Article',
         headline: data.title,
         description: data.introduction,
-        image: 'https://binudsoftwaresolutions.in/og-image.png',
-        author: { '@id': 'https://binudsoftwaresolutions.in/#organization' },
-        publisher: { '@id': 'https://binudsoftwaresolutions.in/#organization' },
+        image: 'https://www.binudsoftwaresolutions.in/og-image.png',
+        author: { '@id': 'https://www.binudsoftwaresolutions.in/#organization' },
+        publisher: { '@id': 'https://www.binudsoftwaresolutions.in/#organization' },
         mainEntityOfPage: pageUrl,
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://binudsoftwaresolutions.in/' },
-          { '@type': 'ListItem', position: 2, name: 'Case Studies', item: 'https://binudsoftwaresolutions.in/case-studies' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.binudsoftwaresolutions.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Case Studies', item: 'https://www.binudsoftwaresolutions.in/case-studies' },
           { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
         ],
       },

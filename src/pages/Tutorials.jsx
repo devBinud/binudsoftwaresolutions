@@ -8,9 +8,9 @@ const tutorialsJsonLd = {
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': 'https://binudsoftwaresolutions.in/coding-guides#webpage',
+      '@id': 'https://www.binudsoftwaresolutions.in/coding-guides#webpage',
       'name': 'Coding Guides | Binud Software Solutions',
-      'url': 'https://binudsoftwaresolutions.in/coding-guides',
+      'url': 'https://www.binudsoftwaresolutions.in/coding-guides',
       'description': 'Practical coding guides and tutorials from the Binud Software Solutions engineering team.',
     },
     {
@@ -20,13 +20,13 @@ const tutorialsJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Coding Guides',
-          'item': 'https://binudsoftwaresolutions.in/coding-guides'
+          'item': 'https://www.binudsoftwaresolutions.in/coding-guides'
         }
       ]
     }

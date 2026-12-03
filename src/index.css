@@ -8,6 +8,7 @@
    ink       #0b1b2b — headings
    muted     #517584 — secondary text (4.9:1 on white)
    sky       #f0faff — tinted section surface
+   cream     #f7f1e8 — tinted surface in blog articles (use primary-dark / body for small text on it)
    navy      #06243a — footer / dark bands
    ───────────────────────────────────────────────────────────── */
 @theme {
@@ -21,6 +22,7 @@
   --color-muted: #517584;
   --color-line: #d7ebf5;
   --color-sky: #f0faff;
+  --color-cream: #f7f1e8;
   --color-navy: #06243a;
 
   --font-sans: 'Poppins', 'Poppins Fallback', system-ui, Arial, Helvetica, sans-serif;

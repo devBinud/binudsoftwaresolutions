@@ -19,6 +19,9 @@ export const resolveMeta = (seo = {}, path = '/') => {
     ? seo.title.includes(SITE_NAME) ? seo.title : `${seo.title} | ${SITE_NAME}`
     : `${SITE_NAME} | Software, App & AI Development`;
   const usesDefaultImage = !seo.ogImage;
+  const ogImage = seo.ogImage || DEFAULT_OG_IMAGE;
+  // Share images hosted on this site (public/og-image.png, public/share/*) are all 1200×630
+  const hasKnownSize = ogImage.startsWith('/');
 
   return {
     title,
@@ -26,11 +29,10 @@ export const resolveMeta = (seo = {}, path = '/') => {
     canonical: seo.noCanonical ? null : absoluteUrl(seo.canonicalPath || normalizePath(path)),
     robots: seo.noIndex ? ROBOTS_NOINDEX : ROBOTS_INDEX,
     ogType: seo.ogType || 'website',
-    ogImage: absoluteUrl(seo.ogImage || DEFAULT_OG_IMAGE),
+    ogImage: absoluteUrl(ogImage),
     ogImageAlt: usesDefaultImage ? DEFAULT_OG_IMAGE_ALT : title,
-    // Dimensions are only known for the default share image
-    ogImageWidth: usesDefaultImage ? '1200' : undefined,
-    ogImageHeight: usesDefaultImage ? '630' : undefined,
+    ogImageWidth: hasKnownSize ? '1200' : undefined,
+    ogImageHeight: hasKnownSize ? '630' : undefined,
   };
 };
 

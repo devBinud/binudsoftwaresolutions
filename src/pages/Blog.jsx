@@ -14,19 +14,19 @@ const blogJsonLd = {
   '@graph': [
     {
       '@type': 'Blog',
-      '@id': 'https://binudsoftwaresolutions.in/blog#blog',
+      '@id': 'https://www.binudsoftwaresolutions.in/blog#blog',
       'name': 'Engineering Insights & Tech Perspectives | Binud Software Solutions',
-      'url': 'https://binudsoftwaresolutions.in/blog',
+      'url': 'https://www.binudsoftwaresolutions.in/blog',
       'description': 'Explore in-depth software engineering analysis, mobile performance architectures, headless Laravel systems, and AI automation tutorials written by our tech leads.',
       'publisher': {
         '@type': 'Organization',
         'name': 'Binud Software Solutions',
-        'url': 'https://binudsoftwaresolutions.in/'
+        'url': 'https://www.binudsoftwaresolutions.in/'
       },
       'blogPost': blogPosts.map((post) => ({
         '@type': 'BlogPosting',
         'headline': post.title,
-        'url': `https://binudsoftwaresolutions.in/blog/${post.id}`,
+        'url': `https://www.binudsoftwaresolutions.in/blog/${post.id}`,
         'datePublished': post.date,
         'description': post.excerpt,
         'author': {
@@ -42,13 +42,13 @@ const blogJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Blog',
-          'item': 'https://binudsoftwaresolutions.in/blog'
+          'item': 'https://www.binudsoftwaresolutions.in/blog'
         }
       ]
     }

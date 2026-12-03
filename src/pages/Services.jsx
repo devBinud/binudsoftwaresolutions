@@ -12,12 +12,12 @@ const servicesJsonLd = {
   '@graph': [
     {
       '@type': 'Service',
-      '@id': 'https://binudsoftwaresolutions.in/services#services',
+      '@id': 'https://www.binudsoftwaresolutions.in/services#services',
       'name': 'Custom Software & Mobile App Development Services',
       'provider': {
         '@type': 'Organization',
         'name': 'Binud Software Solutions',
-        'url': 'https://binudsoftwaresolutions.in/'
+        'url': 'https://www.binudsoftwaresolutions.in/'
       },
       'serviceType': 'Software Development',
       'description': 'End-to-end software engineering: Custom Web Apps, Cross-Platform Mobile Apps (Flutter, React Native), UI/UX Design, Cloud DevOps, AI Automation, and IT Consulting.',
@@ -78,13 +78,13 @@ const servicesJsonLd = {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://binudsoftwaresolutions.in/'
+          'item': 'https://www.binudsoftwaresolutions.in/'
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Services',
-          'item': 'https://binudsoftwaresolutions.in/services'
+          'item': 'https://www.binudsoftwaresolutions.in/services'
         }
       ]
     }

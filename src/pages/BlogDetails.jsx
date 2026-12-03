@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
-import { blogPostSeo, toIsoDate } from '../seo/routes';
+import { absoluteUrl, blogPostSeo, toIsoDate } from '../seo/routes';
 import Navbar from '../components/Navbar';
 import PageBanner from '../components/PageBanner';
 import Footer from '../components/Footer';
@@ -39,7 +39,7 @@ const BlogDetails = () => {
     '@graph': [
       {
         '@type': 'BlogPosting',
-        '@id': `https://binudsoftwaresolutions.in/blog/${post.id}#article`,
+        '@id': `https://www.binudsoftwaresolutions.in/blog/${post.id}#article`,
         'headline': post.title,
         'description': post.excerpt,
         'image': post.image,
@@ -50,10 +50,10 @@ const BlogDetails = () => {
           'name': post.author.name,
           'jobTitle': post.author.role
         },
-        'publisher': { '@id': 'https://binudsoftwaresolutions.in/#organization' },
+        'publisher': { '@id': 'https://www.binudsoftwaresolutions.in/#organization' },
         'mainEntityOfPage': {
           '@type': 'WebPage',
-          '@id': `https://binudsoftwaresolutions.in/blog/${post.id}`
+          '@id': `https://www.binudsoftwaresolutions.in/blog/${post.id}`
         },
         'keywords': post.tags.join(', ')
       },
@@ -64,19 +64,19 @@ const BlogDetails = () => {
             '@type': 'ListItem',
             'position': 1,
             'name': 'Home',
-            'item': 'https://binudsoftwaresolutions.in/'
+            'item': 'https://www.binudsoftwaresolutions.in/'
           },
           {
             '@type': 'ListItem',
             'position': 2,
             'name': 'Blog',
-            'item': 'https://binudsoftwaresolutions.in/blog'
+            'item': 'https://www.binudsoftwaresolutions.in/blog'
           },
           {
             '@type': 'ListItem',
             'position': 3,
             'name': post.title,
-            'item': `https://binudsoftwaresolutions.in/blog/${post.id}`
+            'item': `https://www.binudsoftwaresolutions.in/blog/${post.id}`
           }
         ]
       }
@@ -90,14 +90,16 @@ const BlogDetails = () => {
 
   // Share handler (using browser native share or copy url)
   const handleShare = () => {
+    // Always the public address, so a link shared while testing on localhost still works
+    const url = absoluteUrl(`/blog/${post.id}`);
     if (navigator.share) {
       navigator.share({
         title: post.title,
         text: post.excerpt,
-        url: window.location.href,
+        url,
       }).catch(() => {}); // closing the share sheet rejects; nothing to report
     } else {
-      navigator.clipboard?.writeText(window.location.href)
+      navigator.clipboard?.writeText(url)
         .then(() => toast.success('Link copied'))
         .catch(() => toast.error("Couldn't copy the link"));
     }
@@ -177,7 +179,7 @@ const BlogDetails = () => {
               {post.content.map((block, i) => {
                 if (block.type === 'paragraph') {
                   return (
-                    <p key={i} className="text-body text-[17px] leading-[1.85] mb-6">
+                    <p key={i} className="text-body text-base leading-[1.8] mb-5">
                       {block.text}
                     </p>
                   );
@@ -203,11 +205,11 @@ const BlogDetails = () => {
                 if (block.type === 'list') {
                   const List = block.ordered ? 'ol' : 'ul';
                   return (
-                    <List key={i} className={`my-6 ${block.ordered ? 'space-y-4' : 'space-y-3'}`}>
+                    <List key={i} className={`my-6 ${typeof block.items[0] === 'string' ? 'space-y-2.5' : 'space-y-5'}`}>
                       {block.items.map((item, idx) => (
-                        <li key={idx} className="flex gap-3 text-body text-[17px] leading-[1.75]">
+                        <li key={idx} className="flex gap-3.5 text-body text-base leading-7">
                           {block.ordered ? (
-                            <span aria-hidden="true" className="mt-0.5 w-7 h-7 rounded-full bg-primary-light text-primary text-sm font-semibold flex items-center justify-center shrink-0">
+                            <span aria-hidden="true" className="w-7 h-7 rounded-full bg-primary text-white text-[13px] font-semibold flex items-center justify-center shrink-0">
                               {idx + 1}
                             </span>
                           ) : (
@@ -216,9 +218,10 @@ const BlogDetails = () => {
                           {typeof item === 'string' ? (
                             <span>{item}</span>
                           ) : (
-                            <span>
-                              <strong className="font-semibold text-ink">{item.title}</strong>{' '}
-                              {item.text}
+                            <span className="min-w-0">
+                              {/* Title on its own line, so its closing "." or ":" is dropped */}
+                              <strong className="block font-semibold text-ink">{item.title.replace(/[.:]$/, '')}</strong>
+                              <span className="block mt-0.5 text-[15px] leading-[1.7] first-letter:uppercase text-pretty">{item.text}</span>
                             </span>
                           )}
                         </li>
@@ -254,8 +257,8 @@ const BlogDetails = () => {
                 }
                 if (block.type === 'quote') {
                   return (
-                    <blockquote key={i} className="my-10 border-l-4 border-accent bg-sky rounded-r-card px-6 py-5 md:px-8 md:py-6">
-                      <p className="text-ink text-lg md:text-xl font-medium leading-relaxed">{block.text}</p>
+                    <blockquote key={i} className="my-8 bg-cream rounded-card px-6 py-5 md:px-7">
+                      <p className="text-ink text-base font-medium leading-[1.7] text-pretty">{block.text}</p>
                     </blockquote>
                   );
                 }
@@ -264,9 +267,9 @@ const BlogDetails = () => {
 
               {/* Tags */}
               {post.tags?.length > 0 && (
-                <div className="mt-12 pt-8 border-t border-line flex flex-wrap gap-2">
+                <div className="mt-10 flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
-                    <span key={tag} className="inline-flex items-center h-8 px-3 rounded-full bg-sky text-body text-sm">
+                    <span key={tag} className="inline-flex items-center h-8 px-3 rounded-full bg-cream text-body text-sm">
                       {tag}
                     </span>
                   ))}
@@ -274,21 +277,18 @@ const BlogDetails = () => {
               )}
 
               {/* Author */}
-              <div className="mt-10 bg-sky rounded-card p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start">
+              <div className="mt-10 flex gap-4 items-center">
                 <img
                   loading="lazy"
                   decoding="async"
                   src={post.author.avatar}
                   alt=""
-                  className="w-16 h-16 rounded-full object-cover bg-white shrink-0"
+                  className="w-16 h-16 rounded-full object-cover bg-cream shrink-0"
                 />
                 <div>
-                  <p className="text-sm text-muted">Written by</p>
+                  <p className="text-sm text-body">Written by</p>
                   <p className="text-lg font-semibold text-ink leading-snug">{post.author.name}</p>
-                  <p className="text-sm text-primary font-medium mt-0.5">{post.author.role}</p>
-                  <p className="text-body text-[15px] leading-relaxed mt-3">
-                    Passionate about web architecture, mobile optimization, and building secure systems. Working with businesses to design responsive infrastructure that scales.
-                  </p>
+                  <p className="text-sm text-primary-dark font-medium mt-0.5">{post.author.role}</p>
                 </div>
               </div>
             </div>
@@ -343,13 +343,13 @@ const BlogDetails = () => {
 
       {/* ── Related articles ── */}
       {relatedPosts.length > 0 && (
-        <section className="bg-sky border-t border-line py-16 md:py-20">
+        <section className="bg-cream py-16 md:py-20">
           <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
             <div className="flex items-end justify-between gap-4 mb-8">
               <h2 className="text-2xl md:text-[28px] font-semibold text-ink tracking-tight">
                 You might also like
               </h2>
-              <Link to="/blog" className="text-[15px] font-medium text-accent hover:text-primary transition-colors whitespace-nowrap">
+              <Link to="/blog" className="text-[15px] font-medium text-primary-dark hover:text-deep transition-colors whitespace-nowrap">
                 All articles
               </Link>
             </div>

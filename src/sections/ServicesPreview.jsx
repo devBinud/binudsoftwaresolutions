@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { HiCheckCircle } from 'react-icons/hi';
 import { FiArrowRight } from 'react-icons/fi';
@@ -121,7 +120,6 @@ const services = [
 ];
 
 const ServicesPreview = () => {
-  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const tabRefs = useRef([]);
 
@@ -139,8 +137,6 @@ const ServicesPreview = () => {
     setActive(next);
     tabRefs.current[next]?.focus();
   };
-
-  const service = services[active];
 
   return (
     <section aria-labelledby="services-heading" className="relative py-16 md:py-24 bg-white">
@@ -160,15 +156,15 @@ const ServicesPreview = () => {
           </ArrowButton>
         </div>
 
-        <div className="mt-10 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-          {/* Tab list: vertical panel on desktop, plain underline tabs (sideways-scrolling) on phones/tablets */}
-          <div className="lg:col-span-4 lg:flex lg:flex-col border-b border-line lg:border lg:rounded-[var(--radius-card)] lg:bg-sky lg:p-3">
+        <div className="mt-10 md:mt-12 grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)] gap-5 lg:gap-0 items-stretch lg:border lg:border-line lg:rounded-[var(--radius-card)] lg:overflow-hidden">
+          {/* Tab list: left column of the shared card on desktop, plain underline tabs (sideways-scrolling) on phones/tablets */}
+          <div className="border-b border-line lg:border-b-0 lg:border-r lg:bg-sky lg:py-8">
             <div
               role="tablist"
               aria-label="Our services"
               aria-orientation="vertical"
               onKeyDown={onKeyDown}
-              className="flex lg:flex-1 lg:flex-col gap-6 lg:gap-1 overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:[mask-image:none]"
+              className="flex lg:flex-col gap-6 lg:gap-0 overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:[mask-image:none]"
             >
               {services.map((s, i) => {
                 const selected = i === active;
@@ -180,10 +176,10 @@ const ServicesPreview = () => {
                     role="tab"
                     id={`service-tab-${i}`}
                     aria-selected={selected}
-                    aria-controls="service-panel"
+                    aria-controls={`service-panel-${i}`}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
-                    className={`relative shrink-0 lg:flex-1 flex items-center text-left whitespace-nowrap lg:whitespace-normal lg:rounded-[10px] py-3 lg:px-6 lg:py-2.5 text-[15px] lg:text-[16px] font-semibold transition-colors duration-300 ease-in-out cursor-pointer after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-colors lg:after:hidden ${
+                    className={`relative shrink-0 lg:h-12 flex items-center text-left whitespace-nowrap lg:rounded-none py-3 lg:px-8 lg:py-0 lg:focus-visible:outline-white lg:focus-visible:-outline-offset-[6px] text-[15px] font-medium transition-colors duration-200 ease-out cursor-pointer after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-colors lg:after:hidden ${
                       selected
                         ? 'text-primary after:bg-primary lg:bg-primary lg:text-white'
                         : 'text-muted after:bg-transparent hover:text-primary lg:text-ink lg:hover:bg-white'
@@ -196,44 +192,44 @@ const ServicesPreview = () => {
             </div>
           </div>
 
-          {/* Content panel */}
-          <div
-            id="service-panel"
-            role="tabpanel"
-            aria-labelledby={`service-tab-${active}`}
-            tabIndex={0}
-            className="lg:col-span-8 rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8 lg:p-10"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={service.name}
-                initial={reduce ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
+          {/* Content card: every panel shares one grid cell, so the card is always as tall as the
+              longest service and nothing moves when the tab changes */}
+          <div className="grid rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8 lg:rounded-none lg:border-0">
+            {services.map((s, i) => (
+              <div
+                key={s.name}
+                role="tabpanel"
+                id={`service-panel-${i}`}
+                aria-labelledby={`service-tab-${i}`}
+                tabIndex={i === active ? 0 : -1}
+                className={`[grid-area:1/1] min-w-0 flex flex-col items-start ${
+                  i === active
+                    ? 'opacity-100 transition-opacity duration-300 ease-out motion-reduce:transition-none'
+                    : 'invisible opacity-0'
+                }`}
               >
-                <h3 className="text-[22px] md:text-2xl font-semibold text-ink tracking-tight">{service.name}</h3>
-                <p className="mt-4 text-[#1f2f3d] !text-[16px] sm:!text-[17px] !leading-[1.85]">{service.intro}</p>
-                <p className="mt-4 text-[#1f2f3d] !text-[16px] sm:!text-[17px] !leading-[1.85]">{service.detail}</p>
+                <h3 className="text-[22px] md:text-2xl font-semibold text-ink tracking-tight">{s.name}</h3>
+                <p className="mt-3 text-[#1f2f3d] !text-[16px] !leading-[1.75]">{s.intro}</p>
+                <p className="mt-3 text-[#1f2f3d] !text-[16px] !leading-[1.75]">{s.detail}</p>
 
-                <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3 !text-[15.5px] sm:!text-[16.5px] !leading-snug text-ink">
-                      <HiCheckCircle size={24} className="text-accent shrink-0 -mt-px" aria-hidden="true" />
+                <ul className="mt-6 mb-7 w-full grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                  {s.points.map((point) => (
+                    <li key={point} className="flex items-start gap-3 !text-[15.5px] !leading-snug text-ink">
+                      <HiCheckCircle size={22} className="text-accent shrink-0" aria-hidden="true" />
                       {point}
                     </li>
                   ))}
                 </ul>
 
                 <Link
-                  to={service.link}
-                  className="mt-8 inline-flex items-center gap-2 text-[17px] font-semibold text-primary underline underline-offset-4 decoration-2 decoration-primary/40 transition-colors duration-300 hover:text-primary-dark hover:decoration-primary"
+                  to={s.link}
+                  className="mt-auto inline-flex items-center gap-2 text-[16px] font-semibold text-primary underline underline-offset-4 decoration-2 decoration-primary/40 transition-colors duration-300 hover:text-primary-dark hover:decoration-primary"
                 >
-                  Explore {service.name}
+                  Explore {s.name}
                   <FiArrowRight aria-hidden="true" />
                 </Link>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            ))}
           </div>
         </div>
       </div>
