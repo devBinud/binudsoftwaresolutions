@@ -1,4 +1,4 @@
-import binudAvatar from '../assets/team/binud.png';
+import binudAvatar from '../assets/team/founder.png';
 import userDefault from '../assets/user-default.png';
 import chatbotVsAgentImg from '../assets/blog/chatbot-vs-agent.svg';
 import agentLoopImg from '../assets/blog/agent-loop.svg';

@@ -149,18 +149,6 @@ const BlogDetails = () => {
                 {post.excerpt}
               </p>
             )}
-
-            <div className="mt-8 flex items-center gap-3">
-              <img
-                src={post.author.avatar}
-                alt=""
-                className="w-11 h-11 rounded-full object-cover bg-sky shrink-0"
-              />
-              <div className="min-w-0">
-                <p className="text-[15px] font-semibold text-ink leading-tight">{post.author.name}</p>
-                <p className="text-sm text-muted leading-tight mt-1">{post.author.role}</p>
-              </div>
-            </div>
           </header>
 
           {/* Cover image */}
@@ -283,7 +271,7 @@ const BlogDetails = () => {
                   decoding="async"
                   src={post.author.avatar}
                   alt=""
-                  className="w-16 h-16 rounded-full object-cover bg-cream shrink-0"
+                  className="w-16 h-16 rounded-full object-cover object-[center_35%] bg-cream shrink-0"
                 />
                 <div>
                   <p className="text-sm text-body">Written by</p>
