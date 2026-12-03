@@ -1,11 +1,10 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight } from 'react-icons/fi';
 import PageIllustration from './PageIllustration';
 
 /**
  * Header used at the top of every inner page:
- *   1. a slim breadcrumb bar (Home → … → Current page)
+ *   1. a slim breadcrumb bar (Home / … / Current page)
  *   2. a light-blue intro band with the page title, intro text and an illustration
  *
  * Props:
@@ -19,7 +18,7 @@ import PageIllustration from './PageIllustration';
  */
 export const Breadcrumbs = ({ crumbs, className = '' }) => (
   <nav aria-label="Breadcrumb" className={className}>
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-body text-left">
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 [&>li]:!text-[13px] text-body text-left">
       <li>
         <Link to="/" className="hover:text-primary transition-colors">Home</Link>
       </li>
@@ -27,9 +26,7 @@ export const Breadcrumbs = ({ crumbs, className = '' }) => (
         const isLast = i === crumbs.length - 1;
         return (
           <Fragment key={crumb.name}>
-            <li aria-hidden="true" className="flex text-muted">
-              <FiArrowRight size={14} />
-            </li>
+            <li aria-hidden="true" className="text-muted">/</li>
             <li className={isLast ? 'min-w-0' : ''}>
               {crumb.path && !isLast ? (
                 <Link to={crumb.path} className="hover:text-primary transition-colors">{crumb.name}</Link>
