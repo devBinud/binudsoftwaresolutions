@@ -10,6 +10,7 @@ const unsplash = (photo, w = 1200, h) =>
 /*
  * shareImage: cover shown when the link is shared (WhatsApp, LinkedIn …). Save it in public/share
  * as a 1200×630 JPG under 300 KB.
+ * Write the title and web address on it: a posted WhatsApp status may show only this picture.
  *
  * Blog posts. `content` is a list of blocks rendered in order:
  *   { type: 'paragraph', text }
