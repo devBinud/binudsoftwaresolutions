@@ -73,7 +73,7 @@ const SEOHead = ({
 
     setMetaTag('property', 'og:type', meta.ogType);
     setMetaTag('property', 'og:url', meta.canonical);
-    setMetaTag('property', 'og:title', meta.title);
+    setMetaTag('property', 'og:title', meta.shareTitle);
     setMetaTag('property', 'og:description', meta.description);
     setMetaTag('property', 'og:image', meta.ogImage);
     setMetaTag('property', 'og:image:alt', meta.ogImageAlt);
@@ -81,7 +81,7 @@ const SEOHead = ({
     setMetaTag('property', 'og:image:height', meta.ogImageHeight ?? null);
 
     setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', meta.title);
+    setMetaTag('name', 'twitter:title', meta.shareTitle);
     setMetaTag('name', 'twitter:description', meta.description);
     setMetaTag('name', 'twitter:image', meta.ogImage);
     setMetaTag('name', 'twitter:image:alt', meta.ogImageAlt);

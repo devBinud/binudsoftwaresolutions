@@ -1,4 +1,4 @@
-import binudAvatar from '../assets/team/founder.png';
+import binudAvatar from '../assets/team/founder-avatar.png';
 import userDefault from '../assets/user-default.png';
 import chatbotVsAgentImg from '../assets/blog/chatbot-vs-agent.svg';
 import agentLoopImg from '../assets/blog/agent-loop.svg';
@@ -40,11 +40,11 @@ const posts = [
     content: [
       {
         type: 'paragraph',
-        text: 'Think about the last time you used a customer support chatbot. You typed your problem, it replied with a help article, and then you still had to log in, find the order, fill in the form and wait for an email. The chatbot talked. You did the work.'
+        text: 'Have you ever asked a chatbot for help, only to end up doing most of the work yourself? You explain the problem, it sends you a help article, and you still have to log in, find your order, fill in a form and wait for an email.'
       },
       {
         type: 'paragraph',
-        text: 'Now picture a different experience. You write, "My order arrived damaged, I would like a replacement." A few seconds later the system has found your order, checked the delivery photo, confirmed the item is in stock, booked the replacement and sent you a tracking link. It did not just answer you. It finished the job.'
+        text: 'Now imagine writing, "My order arrived damaged. Could I please get a replacement?" Within seconds, the system finds your order, checks the delivery photo, confirms the item is in stock, books the replacement and sends you a tracking link. You ask once, and everything else is taken care of for you.'
       },
       {
         type: 'paragraph',

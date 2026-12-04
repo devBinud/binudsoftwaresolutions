@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import PageBanner from '../components/PageBanner';
 import Footer from '../components/Footer';
 import { blogPosts } from '../data/blogData';
-import { HiOutlineCalendar, HiOutlineClock, HiOutlineShare } from 'react-icons/hi';
+import { HiOutlineClock, HiOutlineShare } from 'react-icons/hi';
 import toast from 'react-hot-toast';
 import ArrowButton from '../components/ArrowButton';
 import cursorIcon from '../assets/blog/cursor.svg';
@@ -96,7 +96,8 @@ const BlogDetails = () => {
     if (navigator.share) {
       navigator.share({
         title: post.title,
-        text: post.excerpt,
+        // WhatsApp ignores `title` and only shows `text`, so the title goes first here too
+        text: [post.title, post.excerpt].join('\n\n'),
         url,
       }).catch(() => {}); // closing the share sheet rejects; nothing to report
     } else {
@@ -131,11 +132,6 @@ const BlogDetails = () => {
                 {post.category}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <HiOutlineCalendar aria-hidden="true" />
-                <time dateTime={toIsoDate(post.date)}>{post.date}</time>
-              </span>
-              <span aria-hidden="true" className="text-line">•</span>
-              <span className="inline-flex items-center gap-1.5">
                 <HiOutlineClock aria-hidden="true" />
                 {post.readTime}
               </span>
@@ -145,11 +141,20 @@ const BlogDetails = () => {
               {post.title}
             </h1>
 
-            {post.excerpt && (
-              <p className="article-text mt-4 text-[17px] md:text-lg text-body leading-relaxed max-w-4xl">
-                {post.excerpt}
-              </p>
-            )}
+            {/* Author */}
+            <div className="mt-6 flex items-center gap-3">
+              <img
+                src={post.author.avatar}
+                alt=""
+                className="w-14 h-14 rounded-full object-cover object-center bg-line shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-[15px] text-body leading-snug">
+                  Written by <span className="font-semibold text-ink">{post.author.name}</span>
+                </p>
+                <p className="mt-0.5 text-sm text-muted leading-snug">{post.author.role}</p>
+              </div>
+            </div>
           </header>
 
           {/* Cover image */}
@@ -266,22 +271,6 @@ const BlogDetails = () => {
                   ))}
                 </div>
               )}
-
-              {/* Author */}
-              <div className="mt-10 flex gap-4 items-center">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={post.author.avatar}
-                  alt=""
-                  className="w-[88px] h-[88px] rounded-full object-cover object-center bg-cream shrink-0"
-                />
-                <div>
-                  <p className="text-xs text-body leading-snug">Written by</p>
-                  <p className="text-[15px] font-semibold text-ink leading-snug">{post.author.name}</p>
-                  <p className="text-xs text-primary-dark font-medium leading-snug mt-0.5">{post.author.role}</p>
-                </div>
-              </div>
             </div>
 
             {/* Sidebar */}

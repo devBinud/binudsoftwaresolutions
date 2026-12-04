@@ -56,7 +56,7 @@ const BlogCard = ({ post }) => (
         <div className="pt-4 border-t border-line flex items-center justify-between gap-4">
           <span className="flex items-center gap-2.5 min-w-0">
             {post.author?.avatar && (
-              <img src={post.author.avatar} alt="" className="w-8 h-8 rounded-full object-cover bg-sky shrink-0" />
+              <img src={post.author.avatar} alt="" className="w-8 h-8 rounded-full object-cover bg-line shrink-0" />
             )}
             <span className="text-sm font-medium text-ink truncate">{post.author?.name}</span>
           </span>
